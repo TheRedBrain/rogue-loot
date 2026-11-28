@@ -1,0 +1,26 @@
+{
+  "unlock_predicate": {
+    "condition": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+        "type_specific": {
+          "type": "minecraft:player",
+          "advancements": {
+            "minecraft:end/kill_dragon": false
+          }
+        }
+    }
+  },
+  "component": {
+    "type": "rogueloot:advancement_criterion",
+    "advancement_identifier": "minecraft:end/kill_dragon",
+    "criterion": "killed_dragon"
+  },
+  "display": {
+    "display_stack": {
+      "id": "minecraft:dragon_head"
+    }
+  },
+  "rarity_id": "rogueloot_test:epic",
+  "is_permanent": true
+}

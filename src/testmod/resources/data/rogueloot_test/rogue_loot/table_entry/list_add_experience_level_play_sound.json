@@ -1,0 +1,26 @@
+{
+  "component": {
+    "type": "rogueloot:list",
+    "components": [
+      {
+        "type": "rogueloot:add_experience_level",
+        "amount": 2
+      },
+      {
+        "type": "rogueloot:play_sound",
+        "sound_event": "minecraft:block.beacon.activate",
+        "volume": 0.2,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "display": {
+    "label_text": "EXP"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Adds 2 Experience Levels"
+    ]
+  },
+  "rarity_id": "rogueloot_test:uncommon"
+}

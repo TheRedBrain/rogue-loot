@@ -1,0 +1,13 @@
+{
+  "component": {
+    "type": "rogueloot:deal_damage",
+    "damage_type": "minecraft:cactus",
+    "amount": 200
+  },
+  "display": {
+    "display_stack": {
+      "id": "minecraft:cactus"
+    }
+  },
+  "rarity_id": "rogueloot_test:common"
+}

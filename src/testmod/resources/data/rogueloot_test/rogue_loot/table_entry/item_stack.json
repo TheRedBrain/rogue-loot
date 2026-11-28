@@ -1,0 +1,12 @@
+{
+  "component": {
+    "type": "rogueloot:item_stack",
+    "item_stack": {
+      "id": "minecraft:stick"
+    }
+  },
+  "display": {
+    "icon_texture_path": "minecraft:textures/item/stick.png"
+  },
+  "rarity_id": "rogueloot_test:common"
+}

@@ -1,0 +1,15 @@
+{
+  "component": {
+    "type": "rogueloot:set_experience_level",
+    "amount": 15
+  },
+  "display": {
+    "label_text": "EXP"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Sets your experience points to 15"
+    ]
+  },
+  "rarity_id": "rogueloot_test:uncommon"
+}

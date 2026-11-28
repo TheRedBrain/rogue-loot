@@ -1,17 +1,18 @@
 {
   "values": [
-    "rogueloot_test:test",
-    "rogueloot_test:test1",
-    "rogueloot_test:test2",
-    "rogueloot_test:test3",
-    "rogueloot_test:test4",
-    "rogueloot_test:test5",
-    "rogueloot_test:test6",
-    "rogueloot_test:test7",
-    "rogueloot_test:test8",
-    "rogueloot_test:test9",
-    "rogueloot_test:test10",
-    "rogueloot_test:test11",
-    "rogueloot_test:test12"
+    "#rogueloot_test:test1",
+    "rogueloot_test:advancement_criterion",
+    "rogueloot_test:banish_rogue_loot_table_entries",
+    "rogueloot_test:deal_damage",
+    "rogueloot_test:item_stack",
+    "rogueloot_test:mob_effect_instance",
+    "rogueloot_test:modify_equipment",
+    "rogueloot_test:random_components",
+    "rogueloot_test:reserve_rogue_loot_table_entries",
+    "rogueloot_test:unbanish_rogue_loot_table_entries",
+    "rogueloot_test:unreserve_rogue_loot_table_entries",
+    "rogueloot_test:unuse_rogue_loot_table_entries",
+    "rogueloot_test:use_rogue_loot_table_entries",
+    "rogueloot_test:vanilla_loot_table"
   ]
 }

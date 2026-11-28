@@ -1,0 +1,9 @@
+{
+  "values": [
+    "rogueloot_test:add_experience_level",
+    "rogueloot_test:add_experience_point",
+    "rogueloot_test:list_add_experience_level_play_sound",
+    "rogueloot_test:set_experience_level",
+    "rogueloot_test:set_experience_point"
+  ]
+}

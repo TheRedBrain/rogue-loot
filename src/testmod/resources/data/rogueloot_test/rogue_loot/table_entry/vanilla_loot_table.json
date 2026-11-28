@@ -1,0 +1,13 @@
+{
+  "component": {
+    "type": "rogueloot:vanilla_loot_table",
+    "loot_table_key": "minecraft:chests/end_city_treasure"
+  },
+  "display": {
+    "display_stack": {
+      "id": "minecraft:diamond_sword"
+    }
+  },
+  "rarity_id": "rogueloot_test:rare",
+  "use_limit": 3
+}

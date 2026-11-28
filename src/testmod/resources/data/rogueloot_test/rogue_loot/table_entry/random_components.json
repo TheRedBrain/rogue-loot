@@ -1,0 +1,27 @@
+{
+  "component": {
+    "type": "rogueloot:random_components",
+    "weighted_components": [
+      {
+        "component": {
+          "type": "rogueloot:item_stack",
+          "item_stack": {
+            "id": "minecraft:stone_sword"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "component": {
+          "type": "rogueloot:item_stack",
+          "item_stack": {
+            "id": "minecraft:iron_sword"
+          }
+        }
+      }
+    ]
+  },
+  "display": {
+    "label_text": "Random"
+  }
+}

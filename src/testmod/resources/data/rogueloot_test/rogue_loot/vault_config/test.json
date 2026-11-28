@@ -1,0 +1,14 @@
+{
+  "loot_table_identifier": "rogueloot_test:test",
+  "loot_table_mode": "rogue_loot",
+  "rolls": 7,
+  "min_choices": 1,
+  "max_choices": 3,
+  "activation_range": 4.0,
+  "deactivation_range": 4.5,
+  "key_item": {
+    "id": "minecraft:trial_key",
+    "count": 1
+  },
+  "display_loot_table_identifier": "rogueloot_test:chests/test_display"
+}

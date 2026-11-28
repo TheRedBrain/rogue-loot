@@ -1,0 +1,16 @@
+{
+  "component": {
+    "type": "rogueloot:use_rogue_loot_table_entries",
+    "rogue_loot_table_entries": "#rogueloot_test:test1"
+  },
+  "display": {
+    "display_stack": {
+      "id": "minecraft:barrier"
+    }
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Ues some entries"
+    ]
+  }
+}

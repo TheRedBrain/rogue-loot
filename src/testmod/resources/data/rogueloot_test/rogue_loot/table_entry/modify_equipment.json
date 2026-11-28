@@ -1,0 +1,23 @@
+{
+  "component": {
+    "type": "rogueloot:modify_equipment",
+    "equipment_slot_group": "any",
+    "functions": [
+      {
+        "only_compatible": true,
+        "function": "minecraft:enchant_randomly"
+      }
+    ],
+    "random_sequence": "rogueloot:rogue_loot_table_entries/modify_equipment/modify_equipment"
+  },
+  "display": {
+    "display_stack": {
+      "id": "minecraft:enchanted_book"
+    }
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Randomly enchants any equipped item."
+    ]
+  }
+}

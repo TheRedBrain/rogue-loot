@@ -1,0 +1,20 @@
+{
+  "component": {
+    "type": "rogueloot:add_experience_point",
+    "amount": {
+      "type": "uniform",
+      "min": 3,
+      "max": 8
+    },
+    "random_sequence": "rogueloot_test:add_experience_point/add_experience_point"
+  },
+  "display": {
+    "label_text": "EXP"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Adds between 3 and 8 experience points"
+    ]
+  },
+  "rarity_id": "rogueloot_test:uncommon"
+}

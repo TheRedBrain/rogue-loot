@@ -1,0 +1,24 @@
+{
+  "component": {
+    "type": "rogueloot:mob_effect_instance",
+    "mob_effect_instance": {
+      "id": "minecraft:strength",
+      "amplifier": 0,
+      "duration": 300,
+      "ambient": true,
+      "show_particles": false,
+      "show_icon": true
+    },
+    "stacking_mode": "none"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "You feel strength rush through your veins",
+      "It won't last long, so make it count!"
+    ]
+  },
+  "display": {
+    "icon_texture_path": "minecraft:textures/mob_effect/strength.png",
+    "label_text": "Strength"
+  }
+}
