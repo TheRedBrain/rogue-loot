@@ -1,13 +1,18 @@
 package com.github.theredbrain.rogueloot.data;
 
+import com.github.theredbrain.rogueloot.registry.RogueLootRegistries;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -82,6 +87,19 @@ public record RogueLootVaultConfig(
 		public Component asText() {
 			return Component.translatable("gui.interactive_loot_block.mode." + this.name);
 		}
+	}
+
+	@Nullable
+	public static RogueLootVaultConfig getRogueLootVaultConfig(final RegistryAccess registryAccess, final Identifier identifier) {
+		RogueLootVaultConfig rogueLootVaultConfig = null;
+		Optional<Registry<RogueLootVaultConfig>> optionalRogueLootVaultConfigRegistry = registryAccess.lookup(RogueLootRegistries.ROGUE_LOOT_VAULT_CONFIG_REGISTRY_KEY);
+		if (optionalRogueLootVaultConfigRegistry.isPresent()) {
+			Optional<Holder.Reference<RogueLootVaultConfig>> optionalRogueLootVaultConfigReference = optionalRogueLootVaultConfigRegistry.get().get(identifier);
+			if (optionalRogueLootVaultConfigReference.isPresent()) {
+				rogueLootVaultConfig = optionalRogueLootVaultConfigReference.get().value();
+			}
+		}
+		return rogueLootVaultConfig;
 	}
 
 }

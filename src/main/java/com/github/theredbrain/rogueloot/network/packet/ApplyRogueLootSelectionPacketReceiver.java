@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
@@ -37,7 +38,13 @@ public class ApplyRogueLootSelectionPacketReceiver implements ServerPlayNetworki
 			if (blockEntity instanceof RogueLootVaultBlockEntity rogueLootVaultBlockEntity) {
 				rogueLootVaultBlockEntity.markAsRewarded(serverPlayer, generatedRogueLootData.optionalItemStack().orElse(ItemStack.EMPTY));
 			}
+			if (generatedRogueLootData.optionalItemStack().isPresent() && generatedRogueLootData.optionalInteractionHand().isPresent()) {
+				generatedRogueLootData.optionalItemStack().get().consume(1, serverPlayer);
+				serverPlayer.awardStat(Stats.ITEM_USED.get(generatedRogueLootData.optionalItemStack().get().getItem()));
+				serverPlayer.setItemInHand(generatedRogueLootData.optionalInteractionHand().get(), generatedRogueLootData.optionalItemStack().get());
+			}
 		} else if (generatedRogueLootData.optionalItemStack().isPresent() && generatedRogueLootData.optionalInteractionHand().isPresent()) {
+			serverPlayer.awardStat(Stats.ITEM_USED.get(generatedRogueLootData.optionalItemStack().get().getItem()));
 			SupplyRogueLootOnUseDataComponent supplyRogueLootOnUseDataComponent = generatedRogueLootData.optionalItemStack().get().get(RogueLootDataComponents.SUPPLY_ROGUE_LOOT_ON_USE);
 			if (supplyRogueLootOnUseDataComponent != null && supplyRogueLootOnUseDataComponent.consume()) {
 				generatedRogueLootData.optionalItemStack().get().consume(1, serverPlayer);

@@ -50,18 +50,15 @@ public class RogueLootVaultBlock extends BaseEntityBlock {
 	public InteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos, final Player player, final InteractionHand hand, final BlockHitResult hit) {
 		if (stack.isEmpty() || state.getValue(ROGUE_LOOT_VAULT_STATE) != RogueLootVaultState.ACTIVE) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
-		} else if (level instanceof ServerLevel serverWorld) {
-			if (serverWorld.getBlockEntity(pos) instanceof RogueLootVaultBlockEntity rogueLootVaultBlockEntity && rogueLootVaultBlockEntity.getServerData() != null) {
-				RogueLootVaultBlockEntity.Server.tryInsertKey(
-						serverWorld, pos, state, rogueLootVaultBlockEntity.getConfig(level), rogueLootVaultBlockEntity.getServerData(), rogueLootVaultBlockEntity.getSharedData(), player, stack, hand
-				);
-				return InteractionResult.SUCCESS;
-			} else {
-				return InteractionResult.TRY_WITH_EMPTY_HAND;
-			}
-		} else {
-			return InteractionResult.CONSUME;
 		}
+		if (level instanceof ServerLevel serverLevel) {
+			if (serverLevel.getBlockEntity(pos) instanceof RogueLootVaultBlockEntity rogueLootVaultBlockEntity && rogueLootVaultBlockEntity.getServerData() != null) {
+				RogueLootVaultBlockEntity.Server.tryInsertKey(
+						serverLevel, pos, state, rogueLootVaultBlockEntity.getConfig(level), rogueLootVaultBlockEntity.getServerData(), rogueLootVaultBlockEntity.getSharedData(), player, stack, hand
+				);
+			}
+		}
+		return InteractionResult.SUCCESS_SERVER;
 	}
 
 	@Nullable

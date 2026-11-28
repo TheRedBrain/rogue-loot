@@ -140,8 +140,6 @@ public class RogueLootVaultBlockEntity extends BlockEntity implements SuppliesRo
 			RogueLootVaultSharedData sharedData = this.getSharedData();
 			RogueLootVaultConfig config = this.getConfig(serverWorld);
 			if (serverData != null) {
-				serverPlayer.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
-				itemStack.consume(config.keyItem().create().getCount(), serverPlayer);
 				Server.unlock(serverWorld, serverWorld.getBlockState(this.worldPosition), this.worldPosition, config, serverData, sharedData);
 				serverData.markPlayerAsRewarded(serverPlayer);
 				sharedData.updateConnectedPlayers(serverWorld, this.worldPosition, serverData, config, config.deactivationRange());
@@ -167,11 +165,9 @@ public class RogueLootVaultBlockEntity extends BlockEntity implements SuppliesRo
 			return this.config;
 		}
 		Identifier identifier = Identifier.tryParse(this.lootableVaultConfigIdentifier);
-		Optional<Holder.Reference<Registry<RogueLootVaultConfig>>> optionalLootableVaultConfigRegistryReference = level.registryAccess().get(RogueLootRegistries.ROGUE_LOOT_VAULT_CONFIG_REGISTRY_KEY);
-		if (optionalLootableVaultConfigRegistryReference.isPresent() && identifier != null) {
-			Optional<Holder.Reference<RogueLootVaultConfig>> optionalLootableVaultConfigReference = optionalLootableVaultConfigRegistryReference.get().value().get(identifier);
-			if (optionalLootableVaultConfigReference.isPresent()) {
-				this.config = optionalLootableVaultConfigReference.get().value();
+		if (identifier != null) {
+			this.config = RogueLootVaultConfig.getRogueLootVaultConfig(level.registryAccess(), identifier);
+			if (this.config != null) {
 				return this.config;
 			}
 		}
