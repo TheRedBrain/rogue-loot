@@ -2,9 +2,10 @@ package com.github.theredbrain.rogueloot;
 
 import com.github.theredbrain.rogueloot.compatibility.LootablesCompat;
 import com.github.theredbrain.rogueloot.compatibility.ManaAttributesCompat;
+import com.github.theredbrain.rogueloot.compatibility.PufferfishsSkillsCompat;
 import com.github.theredbrain.rogueloot.compatibility.StaminaAttributesCompat;
-import com.github.theredbrain.rogueloot.registry.RogueLootCommands;
 import com.github.theredbrain.rogueloot.registry.RogueLootBlocks;
+import com.github.theredbrain.rogueloot.registry.RogueLootCommands;
 import com.github.theredbrain.rogueloot.registry.RogueLootConfigs;
 import com.github.theredbrain.rogueloot.registry.RogueLootDataAttachments;
 import com.github.theredbrain.rogueloot.registry.RogueLootDataComponents;
@@ -31,11 +32,15 @@ public class RogueLoot implements ModInitializer {
 	public static final boolean isLootablesLoaded = FabricLoader.getInstance().isModLoaded("lootables");
 	public static final boolean isManaAttributesLoaded = FabricLoader.getInstance().isModLoaded("manaattributes");
 	public static final boolean isOverhauledDamageLoaded = FabricLoader.getInstance().isModLoaded("overhauleddamage");
+	public static final boolean isPufferfishsSkillsLoaded = FabricLoader.getInstance().isModLoaded("puffish_skills");
 	public static final boolean isStaminaAttributesLoaded = FabricLoader.getInstance().isModLoaded("staminaattributes");
 
 	private static void initCompatibilityRogueLootTableEntryComponentTypes() {
 		if (isManaAttributesLoaded) {
 			ManaAttributesCompat.init();
+		}
+		if (isPufferfishsSkillsLoaded) {
+			PufferfishsSkillsCompat.init();
 		}
 		if (isStaminaAttributesLoaded) {
 			StaminaAttributesCompat.init();
