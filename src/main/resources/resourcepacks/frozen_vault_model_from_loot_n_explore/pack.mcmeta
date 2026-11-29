@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": {
+      "text": "Compatibility for the 'Loot N Explore' mod."
+    },
+    "min_format": [84,0],
+    "max_format": [84,0]
+  }
+}

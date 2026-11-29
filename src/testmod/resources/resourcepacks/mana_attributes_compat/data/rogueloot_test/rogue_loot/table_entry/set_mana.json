@@ -1,0 +1,16 @@
+{
+  "component": {
+    "type": "rogueloot:compat/manaattributes/set_mana",
+    "amount": 5,
+    "random_sequence": "rogueloot_test:set_mana/compat/manaattributes/set_mana"
+  },
+  "display": {
+    "label_text": "Mana"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Sets your mana to 5"
+    ]
+  },
+  "rarity_id": "rogueloot_test:rare"
+}

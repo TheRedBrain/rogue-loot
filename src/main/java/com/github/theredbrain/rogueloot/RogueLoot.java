@@ -30,6 +30,7 @@ public class RogueLoot implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final boolean isLootablesLoaded = FabricLoader.getInstance().isModLoaded("lootables");
+	public static final boolean isLootNExploreLoaded = FabricLoader.getInstance().isModLoaded("loot_n_explore");
 	public static final boolean isManaAttributesLoaded = FabricLoader.getInstance().isModLoaded("manaattributes");
 	public static final boolean isOverhauledDamageLoaded = FabricLoader.getInstance().isModLoaded("overhauleddamage");
 	public static final boolean isPufferfishsSkillsLoaded = FabricLoader.getInstance().isModLoaded("puffish_skills");

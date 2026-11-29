@@ -1,0 +1,16 @@
+{
+  "component": {
+    "type": "rogueloot:compat/staminaattributes/set_stamina",
+    "amount": 5,
+    "random_sequence": "rogueloot_test:set_stamina/compat/staminaattributes/set_stamina"
+  },
+  "display": {
+    "label_text": "Stamina"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Sets your stamina to 5"
+    ]
+  },
+  "rarity_id": "rogueloot_test:rare"
+}

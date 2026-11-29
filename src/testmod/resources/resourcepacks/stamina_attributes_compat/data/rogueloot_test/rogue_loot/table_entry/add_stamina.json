@@ -1,0 +1,16 @@
+{
+  "component": {
+    "type": "rogueloot:compat/staminaattributes/add_stamina",
+    "amount": 5,
+    "random_sequence": "rogueloot_test:add_stamina/compat/staminaattributes/add_stamina"
+  },
+  "display": {
+    "label_text": "Stamina"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Adds 3 stamina"
+    ]
+  },
+  "rarity_id": "rogueloot_test:rare"
+}

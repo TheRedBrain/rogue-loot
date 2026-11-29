@@ -1,0 +1,16 @@
+{
+  "component": {
+    "type": "rogueloot:compat/manaattributes/add_mana",
+    "amount": 5,
+    "random_sequence": "rogueloot_test:add_mana/compat/manaattributes/add_mana"
+  },
+  "display": {
+    "label_text": "Mana"
+  },
+  "tooltip": {
+    "tooltip_label_lines": [
+      "Adds 3 mana"
+    ]
+  },
+  "rarity_id": "rogueloot_test:rare"
+}

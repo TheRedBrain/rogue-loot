@@ -64,5 +64,7 @@
 
 	"item.rogueloot.interactive_rogue_loot_block": "Interactive Rogue Loot Block",
 	"item.rogueloot.rogue_loot_vault_block": "Rogue Loot Vault",
-	"item.rogueloot.rogue_loot_frozen_vault_block": "Rogue Loot Frozen Vault"
+	"item.rogueloot.rogue_loot_frozen_vault_block": "Rogue Loot Frozen Vault",
+
+	"resourcepack.rogueloot.frozen_vault_model_from_loot_n_explore.name": "Frozen Vault Model from Loot N Explore"
 }
