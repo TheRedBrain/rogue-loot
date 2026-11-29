@@ -1,9 +1,6 @@
-import me.modmuss50.mpp.ReleaseType
-import me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment
-
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id "me.modmuss50.mod-publish-plugin" version "2.1.1"
+	id "me.modmuss50.mod-publish-plugin" version "2.2.1"
 }
 
 // Game versions this build is published for, oldest first (colon separated in gradle.properties).
@@ -185,9 +182,9 @@ tasks.register("publishMod") {
 publishMods {
 	file = jar.archiveFile
 	changelog = providers.provider { changelog_last_section() }   // lazy: read only at publish
-	type = releaseTypeName == "release" ? ReleaseType.STABLE
-			: releaseTypeName == "alpha" ? ReleaseType.ALPHA
-			: ReleaseType.BETA
+	type = releaseTypeName == "release" ? me.modmuss50.mpp.ReleaseType.STABLE
+			: releaseTypeName == "alpha" ? me.modmuss50.mpp.ReleaseType.ALPHA
+			: me.modmuss50.mpp.ReleaseType.BETA
 //    version = "${project.version}-${platform}" // per-loader suffix -> unique Modrinth version
 	version = "${project.version}"
 //	displayName = "${project.version}"
@@ -216,7 +213,7 @@ publishMods {
 	}
 
 	modrinth {
-		environment = ModrinthEnvironment.CLIENT_AND_SERVER
+		environment = me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment.CLIENT_AND_SERVER
 		projectId = providers.environmentVariable("MODRINTH_PROJECT_ID")
 		accessToken = providers.environmentVariable("MODRINTH_API_KEY")
 		minecraftVersions.addAll(rootProject.minecraftCompatVersions)
