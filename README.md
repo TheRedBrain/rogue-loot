@@ -6,7 +6,9 @@ Reward options can consist out of a variety of different types, e.g. items, stat
 
 Players can reroll their options, banish specific rewards from appearing again or reserve rewards to appear again after a reroll.
 
-The entire system is data-driven, allowing for maximal customization.
+The entire system is data-driven, everything is configured with data/resource packs.
+
+> Examples for all data-driven features are available in the test mod files on GitHub: https://github.com/TheRedBrain/rogue-loot/tree/26.1/src/testmod/resources/data/rogueloot_test
 
 ## How to roll a Rogue Loot Table
 
@@ -20,15 +22,13 @@ This block looks like the vanilla Vault Block and behaves almost exactly like it
 
 The block configuration is data-driven, similar to the vanilla Vault Block.
 
-> Examples for all data-driven features are available in the test mod files on GitHub.
-
 Structure:
 
 - "loot_table_identifier", an optional identifier field, empty by default. The identifier of the supplied Rogue Loot Table.
 - "loot_table_mode", an optional String field, "rogue_loot" by default. The mode of the rogue loot vault. "rogue_loot" is currently the only valid option, this option exists for integration with other mods.
 - "rolls", a required int field, 3 by default.
 - "min_choices", a required int field, 1 by default.
-- "max_choices", a required int field, 1 by default.
+- "max_choices", a required int field, 1 by default. Must be >= "min_choices".
 - "activation_range", a required double field, 4.0 by default.
 - "deactivation_range", a required double field, 4.5 by default. Must be >= "activation_range".
 - "key_item", a required item stack field, {"id": "minecraft:trial_key","count": 1} by default.
@@ -71,6 +71,8 @@ Examples:
 
 If enabled by the Rogue Loot Table, Table Entries can be banished. They will no longer appear in any newly rolled Rogue Loot Table that contains this entry. Banished entries can no longer be selected in Rogue Loot Table choices that have already been rolled. Depending on a client config option, banished Table Entries are either hidden or visible, but not interactable. Table Entries can be defined to be unbanishable.
 
+The banishing mechanic works for each player individually. 
+
 If banishing is enabled, a new button appears in the UI, which toggles "banishing mode". While in this mode, clicking on a Table Entry banishes that entry and exits banishing mode. Clicking on the button again also exits banishing mode.
 
 Banishing optionally has an item cost. In that case, the cost is removed from the inventory when a Table Entry is banished. The currently available amount of banishments is displayed on the button.
@@ -91,6 +93,8 @@ Examples:
 ### Rerolling
 
 If enabled by the Rogue Loot Table, they can be rerolled. If enabled, a new button appears in the UI. Rerolling takes into account all currently banished and reserved Table Entries.
+
+The rerolling mechanic works for each player individually.
 
 Rerolling optionally has an item cost. In that case, the cost is removed from the inventory when a Rogue Loot Table is rerolled. The currently available amount of rerolls is displayed on the button.
 
@@ -114,11 +118,13 @@ Example:
 
 If enabled by the Rogue Loot Table, Table Entries can be reserved. They are now guaranteed to appear in any newly rolled Rogue Loot Table that contains this entry. Reserved entries can no longer be selected in Rogue Loot Table choices that have already been rolled. Depending on a client config option, reserved Table Entries are either hidden or visible, but not interactable. When a reserved Table Entries appears in a newly rolled Rogue Loot Table, it will no longer be reserved. Table Entries can be defined to be unreservable.
 
+The reserving mechanic works for each player individually.
+
 If reserving is enabled, a new button appears in the UI, which toggles "reserving mode". While in this mode, clicking on a Table Entry reserves that entry and exits reserving mode. Clicking on the button again also exits reserving mode.
 
 Reserving optionally has an item cost. In that case, the cost is removed from the inventory when a Table Entry is reserved. The currently available amount of reservings is displayed on the button.
 
-The "/rogue_loot" command allows (un)banishing Table Entries. Using the command does not cost any items, but requires the Game Master permission level.
+The "/rogue_loot" command allows (un)reserving Table Entries. Using the command does not cost any items, but requires the Game Master permission level.
 
 Example:
 ```
@@ -133,13 +139,11 @@ Example:
 
 ### Use Limit
 
-Table Entries can define a use limit. When they are chosen, their use counter increases by 1. If the use limit is reached, then the entry will no longer appear in newly rolled Rogue Loot Tables. Entries which reached their use limit can no longer be selected in Rogue Loot Table choices that have already been rolled. Depending on a client config option, reserved Table Entries are either hidden or visible, but not interactable. When a reserved Table Entries appears in a newly rolled Rogue Loot Table, it will no longer be reserved. Table Entries can be defined to be unreservable.
+Table Entries can define a use limit. When they are chosen, their use counter increases by 1. If the use limit is reached, then the entry will no longer appear in newly rolled Rogue Loot Tables. Entries which reached their use limit can no longer be selected in Rogue Loot Table choices that have already been rolled.
 
-If reserving is enabled, a new button appears in the UI, which toggles "reserving mode". While in this mode, clicking on a Table Entry reserves that entry and exits reserving mode. Clicking on the button again also exits reserving mode.
+Each player has their own use counters for each entry.
 
-Entries ith a use limit show their remaining uses in their tooltip.
-
-Reserving optionally has an item cost. In that case, the cost is removed from the inventory when a Table Entry is reserved. The currently available amount of reservings is displayed on the button.
+Entries with a use limit show their remaining uses in their tooltip.
 
 The "/rogue_loot" command allows increasing/decreasing the uses of Table Entries. This requires the Game Master permission level.
 
@@ -177,6 +181,12 @@ Some parts of the Rogue Loot Table are data-driven on their own.
 <a id="rogue_loot_table"></a>
 ### Rogue Loot Table
 
+Each time a Rogue Loot Table is rolled, n amount (roll amount is determined by the Rogue Loot Table supplier) of Table Entries are randomly chosen based on their weight. Entries with higher weight are more likely to be chosen. Entries have a weight of 1 by default. Entries can only be chosen once during a roll.
+
+The player then has to choose some entries (minimum and maximum amount of choices is determined by the Rogue Loot Table supplier).
+
+Closing the screen and reopening it from the same source will not reroll the choices.
+
 Path:
 ```
 data/<your_namespace>/rogue_loot/table/<your_rogue_loot_table>.json
@@ -184,17 +194,18 @@ data/<your_namespace>/rogue_loot/table/<your_rogue_loot_table>.json
 
 Structure:
 
-- "rogue_loot_table_entries", a list of Table Entry identifiers and/or tags, empty by default.
-- "rarity_overrides", an optional map of Entry Rarity identifiers to Entry Rarity identifiers, empty by default. Entry Rarities of Table Entries in "rogue_loot_table_entries" are overridden, according to this map.
-- "gui_settings_identifier", an optional identifier field, empty by default. Defines the GUI Settings used by this Rogue Loot Table.
+- "rogue_loot_table_entries", a list of [Table Entry](#table_entry) identifiers and/or tags, empty by default.
+- "rarity_overrides", an optional map of [Entry Rarity](#entry_rarity) identifiers to Entry Rarity identifiers, empty by default. Entry Rarities of Table Entries in "rogue_loot_table_entries" are overridden, according to this map.
+- "gui_settings_identifier", an optional identifier field, empty by default. Defines the [GUI Settings](#gui_settings) used by this Rogue Loot Table.
 - "roll_amount_modifier", an optional [Attribute Influenced Integer Modifier](#attribute_influenced_integer_modifier) field, empty by default. Modifies the rolls value coming from the Rogue Loot Table Supplier.
 - "min_choices_modifier", an optional [Attribute Influenced Integer Modifier](#attribute_influenced_integer_modifier) field, empty by default. Modifies the min_choices value coming from the Rogue Loot Table Supplier.
 - "max_choices_modifier", an optional [Attribute Influenced Integer Modifier](#attribute_influenced_integer_modifier) field, empty by default. Modifies the max_choices value coming from the Rogue Loot Table Supplier.
 - "rerolling", an optional [Rogue Loot Table Interaction](#rogue_loot_table_interaction) field, empty by default. When this field is present, rerolling is enabled.
 - "banishing", an optional [Rogue Loot Table Interaction](#rogue_loot_table_interaction) field, empty by default. When this field is present, banishing is enabled.
 - "reserving", an optional [Rogue Loot Table Interaction](#rogue_loot_table_interaction) field, empty by default. When this field is present, reserving is enabled.
-- "reserving", an optional [Rogue Loot Table Interaction](#rogue_loot_table_interaction) field, empty by default. When this field is present, reserving is enabled.
 - "random_sequence", an optional identifier field, empty by default. Is used to create deterministic randomization.
+
+---
 
 <a id="rogue_loot_table_interaction"></a>
 #### Rogue Loot Table Interaction
@@ -221,16 +232,16 @@ Structure:
 
 - "background_texture_path", an optional string field, "" by default. This string describes the texture path of the background texture for the Rogue Loot Screen.
 - "entries_asset_path_addition", an optional string field, "" by default. This string is added to the background texture paths of Table Entry buttons.
-- "reroll_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "reroll_requirements_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "enable_banishing_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "enable_banishing_requirements_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "disable_banishing", an optional [Label Settings](#label_settings) field, empty by default.
-- "enable_reserving_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "enable_reserving_requirements_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "disable_reserving", an optional [Label Settings](#label_settings) field, empty by default.
-- "confirmation_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default.
-- "confirmation_requirements_met", an optional [Label Settings](#label_settings) field, empty by default.
+- "reroll_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Reroll" button's label when the player can't afford the rerolling cost.
+- "reroll_requirements_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Reroll" button's label when the player can afford the rerolling cost.
+- "enable_banishing_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Banish" button's label when banishing is currently inactive and the player can't afford the banishing cost.
+- "enable_banishing_requirements_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Banish" button's label when banishing is currently inactive and the player can afford the banishing cost.
+- "disable_banishing", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Banish" button's label when banishing is currently active.
+- "enable_reserving_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Reserve" button's label when reserving is currently inactive and the player can't afford the reserving cost.
+- "enable_reserving_requirements_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Reserve" button's label when reserving is currently inactive and the player can afford the reserving cost.
+- "disable_reserving", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Reserve" button's label when reserving is currently active.
+- "confirmation_requirements_not_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Confirm Choices" button's label when not enough entries are selected.
+- "confirmation_requirements_met", an optional [Label Settings](#label_settings) field, empty by default. Modifies the "Confirm Choices" button's label when enough entries are selected.
 
 ---
 
@@ -239,20 +250,20 @@ Structure:
 
 Table Entries are referenced by Rogue Loot Tables. They define the individual reward choices.
 
-On the Rogue Loot Screen, each Table Entry is represented by a button. This button allows the player to select the entry. The specific interactions are described above. Each different button state is reflected by a different button texture.
+On the Rogue Loot Screen, each Table Entry is represented by a button. This button allows the player to select the entry. The specific interactions are described above.
 
-By default, these textures are found here (please refer to the sources on GitHub):
+Each different button state is reflected by a different button texture. By default, these textures are found here (please refer to the sources on GitHub):
 ```
 assets/rogueloot/textures/gui/sprites/widgets/loot_option_button/<specific_texture_name>.png
 ```
 
-However, the GUI Settings of the Rogue  Loot Table and the entry's rarity can influence the texture path, allowing for custom textures based on loot table and/or rarity.
+However, the GUI Settings of the Rogue  Loot Table and the entry's rarity can influence the texture path, allowing for custom textures based on GUI Settings and/or rarity.
 
 If both GUI Settings and Entry Rarity have the corresponding fields set, the texture path looks like this:
 ```
 assets/rogueloot/textures/gui/sprites/widgets/loot_option_button/<entries_asset_path_addition>/<asset_path_addition>/<specific_texture_name>.png
 ```
-"entries_asset_path_addition" is the field in Gui Settings and "asset_path_addition" is the field in Entry Rarity. If one of these fields is missing/empty, they are ignored.
+"entries_asset_path_addition" is the field in GUI Settings and "asset_path_addition" is the field in Entry Rarity. If one of these fields is missing/empty, they are ignored.
 
 > Note that the "/" are not part of these fields. "/" at the start or end of these strings are not allowed. Putting a "/" somewhere in the middle is allowed and will correspond to an additional folder in the file path.
 
@@ -273,6 +284,8 @@ Structure:
 - "allow_reserving", an optional boolean field, true by default. Defines whether the entry can be reserved.
 - "is_permanent", an optional boolean field, false by default. Defines whether the entry is permanent.
 
+---
+
 <a id="entry_display"></a>
 #### Entry Display
 
@@ -283,6 +296,8 @@ Structure:
 - "display_stack", an optional Item Stack field, empty by default. Is not compatible with the "icon_texture_identifier" field.
 - "icon_texture_identifier", an optional Identifier field, empty by default. Is not compatible with the "display_stack" field.
 - "label_text", an optional string field, "" by default. Defines the Entry Rarity used by this Table Entry.
+
+---
 
 <a id="entry_tooltip"></a>
 #### Entry Tooltip

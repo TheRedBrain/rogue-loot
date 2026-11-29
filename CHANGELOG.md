@@ -1,7 +1,12 @@
 # 2.0.0
 
+Added a data-driven rogue-like loot choice system, please see the readme for details.
+
 Renamed to Rogue Loot.
+
 Updated to 26.1.x
+
+## Changes
 
 - disabled compatibility with Lootables. If Lootables gets updated, this will be re-enabled.
 
