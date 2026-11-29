@@ -83,6 +83,7 @@ jobs:
           echo "Loaders: $loaders | Platforms: $destinations | Release: ${{ inputs.release_type }}"
 
   build:
+    needs: plan
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false   # never cancel a sibling mid-upload
